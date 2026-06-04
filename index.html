@@ -1,0 +1,315 @@
+<!DOCTYPE html><!-- Handled by Exflow.site --><html data-wf-page="68123c25897836af841c195a" data-wf-site="68123c24897836af841c156e" data-wf-status="1"><head><meta charset="utf-8"/><link href="https://cdn.prod.website-files.com" rel="preconnect" /><title>Perceptions Rock Radio Official Website</title><meta content="Official website for Perceptions Rock Radio. We play the best in Underground Industrial rock metal and punk.  Listen live check programming schedule and submit your music for airplay" name="description"/><meta content="Perceptions Rock Radio Official Website" property="og:title"/><meta content="Official website for Perceptions Rock Radio. We play the best in Underground Industrial rock metal and punk.  Listen live check programming schedule and submit your music for airplay" property="og:description"/><meta content="images/3.png" property="og:image"/><meta content="Perceptions Rock Radio Official Website" name="twitter:title"/><meta content="Official website for Perceptions Rock Radio. We play the best in Underground Industrial rock metal and punk.  Listen live check programming schedule and submit your music for airplay" name="twitter:description"/><meta property="og:type" content="website"/><meta content="summary_large_image" name="twitter:card"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Webflow" name="generator"/><link href="css/perceptions-radio.webflow.shared.73c2280c7.css" rel="stylesheet" type="text/css"  /><link href="https://fonts.googleapis.com" rel="preconnect"/><link href="https://fonts.gstatic.com" rel="preconnect" /><script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js" type="text/javascript"></script><script type="text/javascript">WebFont.load({  google: {    families: ["Inconsolata:400,700","ADLaM Display:300,400,500,600,700","AR One Sans:300,400,500,600,700","Alfa Slab One:300,400,500,600,700","Angkor:300,400,500,600,700","Annapurna SIL:300,400,500,600,700","BioRhyme:300,400,500,600,700","Cairo:300,400,500,600,700","Carrois Gothic SC:300,400,500,600,700","Crushed:300,400,500,600,700","Freckle Face:300,400,500,600,700","Fredericka the Great:300,400,500,600,700","Freehand:300,400,500,600,700","Kranky:300,400,500,600,700","Material Symbols Rounded:300,400,500,600,700","Metal:300,400,500,600,700","Metal Mania:300,400,500,600,700","Rubik Burned:300,400,500,600,700","Rubik Dirt:300,400,500,600,700","Rubik Distressed:300,400,500,600,700","Rubik Glitch:300,400,500,600,700","Rubik Vinyl:300,400,500,600,700","Rubik Wet Paint:300,400,500,600,700","Underdog:300,400,500,600,700"]  }});</script><script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script><link href="images/favicon.png" rel="shortcut icon" type="image/x-icon"/><link href="images/app-icon.png" rel="apple-touch-icon"/><style>
+      .mouse-trail-container {
+        pointer-events: none;
+        overflow: hidden;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 9999;
+        mix-blend-mode: exclusion;
+      }
+      .mouse-trail {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: transparent;
+      }
+    </style>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const canvas = document.querySelector('.mouse-trail');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+        // Configuration object
+        const config = {
+          fadeSpeed: 0.05,// Modify the speed the trail fade 0.1 is fast and 0.01 is slow
+          lineWidth: 70,//modify the size of the trail
+          strokeColor: 'rgba(255, 255, 255, 0.9)', //Modify the color of the trail
+          blurAmount: 15,  // Modify the amount od blur in the trail
+        };
+
+        // Function to update fade speed
+        window.updateFadeSpeed = function (newSpeed) {
+          config.fadeSpeed = parseFloat(newSpeed);
+        };
+
+        function resizeCanvas() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          ctx.lineWidth = config.lineWidth;
+          ctx.strokeStyle = config.strokeColor;
+          ctx.lineCap = 'round';
+          ctx.filter = `blur(${config.blurAmount}px)`;
+        }
+        resizeCanvas();
+
+        let xMousePosition = 0;
+        let yMousePosition = 0;
+        let lastX = null;
+        let lastY = null;
+        let hasMouseMoved = false;
+        let lastTime = 0;
+        let isScrolling = false;
+        let scrollTimeout;
+
+        function getAdjustedCoords(x, y) {
+          return {
+            x: x - window.pageXOffset,
+            y: y - window.pageYOffset,
+          };
+        }
+
+        function fadeOut(currentTime) {
+          const deltaTime = currentTime - lastTime;
+          if (deltaTime > 16) {
+            ctx.fillStyle = `rgba(0, 0, 0, ${config.fadeSpeed})`;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            lastTime = currentTime;
+          }
+          requestAnimationFrame(fadeOut);
+        }
+        requestAnimationFrame(fadeOut);
+
+        function drawLine(newX, newY) {
+          const adjustedCurrent = getAdjustedCoords(newX, newY);
+          const adjustedLast =
+            lastX !== null ? getAdjustedCoords(lastX, lastY) : null;
+
+          if (adjustedLast === null) {
+            ctx.beginPath();
+            ctx.moveTo(adjustedCurrent.x, adjustedCurrent.y);
+          } else {
+            ctx.beginPath();
+            ctx.moveTo(adjustedLast.x, adjustedLast.y);
+            ctx.lineTo(adjustedCurrent.x, adjustedCurrent.y);
+            ctx.stroke();
+          }
+
+          lastX = newX;
+          lastY = newY;
+        }
+
+        document.addEventListener('mousemove', (e) => {
+          if (!hasMouseMoved) {
+            hasMouseMoved = true;
+            lastX = e.pageX;
+            lastY = e.pageY;
+          } else {
+            xMousePosition = e.pageX;
+            yMousePosition = e.pageY;
+            if (!isScrolling) {
+              drawLine(xMousePosition, yMousePosition);
+            }
+          }
+        });
+
+        window.addEventListener('scroll', () => {
+          isScrolling = true;
+          if (lastX !== null && lastY !== null) {
+            // Update the line position during scroll
+            drawLine(lastX, lastY);
+          }
+
+          // Clear the timeout if it exists
+          clearTimeout(scrollTimeout);
+
+          // Set a new timeout
+          scrollTimeout = setTimeout(() => {
+            isScrolling = false;
+            if (lastX !== null && lastY !== null) {
+              drawLine(lastX, lastY);
+            }
+          }, 50);
+        });
+
+        window.addEventListener('resize', () => {
+          resizeCanvas();
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          lastX = null;
+          lastY = null;
+        });
+
+      });
+    </script><script src="https://cdn.commoninja.com/sdk/latest/commonninja.js" type="text/javascript"  ></script><script src="js/k5g8ft8c-1.1.1.js" type="text/javascript"></script></head><body class="body"><div class="navbar-logo-left-2"><div data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease" role="banner" class="navbar-logo-left-container-2 shadow-three w-nav"><div class="container-2"><div class="navbar-wrapper-2"><a href="#" class="navbar-brand-2 w-nav-brand"><img src="images/61.png" loading="lazy" sizes="100vw" srcset="images/61-p-500.png 500w, images/61-p-800.png 800w, images/61.png 1000w" alt=""/></a><nav role="navigation" class="nav-menu-wrapper-2 w-nav-menu"><ul role="list" class="nav-menu-two-2 w-list-unstyled"><li><a href="#" target="_blank" class="nav-link-2">Get<br/>Featured</a></li><li><a href="#" class="nav-link-2">Links</a></li><li><a href="#" class="nav-link-2">Music News</a></li><li><div data-hover="false" data-delay="0" class="nav-dropdown-2 w-dropdown"><div class="nav-dropdown-toggle-2 w-dropdown-toggle"><div class="nav-dropdown-icon-2 w-icon-dropdown-toggle"></div><div class="text-block-6">Artist<br/>Resources</div></div><nav class="nav-dropdown-list-2 shadow-three mobile-shadow-hide w-dropdown-list"><a href="#" target="_blank" class="nav-dropdown-link-2 w-dropdown-link">Backstage Perceptions</a><a href="#" class="nav-dropdown-link-2 w-dropdown-link">Resource Link 2</a></nav></div></li><li><div class="nav-divider-2"></div></li><li><a href="https://perceptions-rock-radio-blog.webflow.io/" target="_blank" class="nav-link-accent-2">Blog</a></li><li class="mobile-margin-top-11"><a href="https://listen.zeno.fm/player/perceptions-rock-radio-player" target="_blank" class="button-primary-2 w-button">lISTEN<br/>lIVE</a></li></ul></nav><div class="menu-button-2 w-nav-button"><div class="w-icon-nav-menu"></div></div></div></div></div></div><div class="page-wrapper"><div class="padding-global padding-section-small"><div class="container-large"><p class="header_logo-text">Perceptions Rock Radio</p><div class="header_component"><nav class="header_nav"><a href="/submit-music" target="_blank" class="header_nav-link w-inline-block"><p class="paragraph-5">Submit Music</p></a><a href="https://listen.zeno.fm/player/perceptions-rock-radio-player" target="_blank" class="header_nav-link w-inline-block"><p class="paragraph-6">listen</p></a><a href="mailto:contact@perceptionsrockradio.com" class="header_nav-link w-inline-block"><p class="paragraph-7">Contact</p></a></nav></div></div></div><div class="global-styles w-embed"><style>
+
+/* Make text look crisper and more legible in all browsers */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Focus state style for keyboard navigation for the focusable elements */
+*[tabindex]:focus-visible,
+  input[type="file"]:focus-visible {
+   outline: 0.125rem solid #4d65ff;
+   outline-offset: 0.125rem;
+}
+
+/* Set color style to inherit */
+.inherit-color * {
+    color: inherit;
+}
+
+/* Get rid of top margin on first element in any rich text element */
+.w-richtext > :not(div):first-child, .w-richtext > div:first-child > :first-child {
+  margin-top: 0 !important;
+}
+
+/* Get rid of bottom margin on last element in any rich text element */
+.w-richtext>:last-child, .w-richtext ol li:last-child, .w-richtext ul li:last-child {
+	margin-bottom: 0 !important;
+}
+
+
+/* Make sure containers never lose their center alignment */
+.container-medium,.container-small, .container-large {
+	margin-right: auto !important;
+  margin-left: auto !important;
+}
+
+/* 
+Make the following elements inherit typography styles from the parent and not have hardcoded values. 
+Important: You will not be able to style for example "All Links" in Designer with this CSS applied.
+Uncomment this CSS to use it in the project. Leave this message for future hand-off.
+*/
+/*
+a,
+.w-input,
+.w-select,
+.w-tab-link,
+.w-nav-link,
+.w-dropdown-btn,
+.w-dropdown-toggle,
+.w-dropdown-link {
+  color: inherit;
+  text-decoration: inherit;
+  font-size: inherit;
+}
+*/
+
+/* Apply "..." after 3 lines of text */
+.text-style-3lines {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+}
+
+/* Apply "..." after 2 lines of text */
+.text-style-2lines {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+/* These classes are never overwritten */
+.hide {
+  display: none !important;
+}
+
+@media screen and (max-width: 991px) {
+    .hide, .hide-tablet {
+        display: none !important;
+    }
+}
+  @media screen and (max-width: 767px) {
+    .hide-mobile-landscape{
+      display: none !important;
+    }
+}
+  @media screen and (max-width: 479px) {
+    .hide-mobile{
+      display: none !important;
+    }
+}
+ 
+.margin-0 {
+  margin: 0rem !important;
+}
+  
+.padding-0 {
+  padding: 0rem !important;
+}
+
+.spacing-clean {
+padding: 0rem !important;
+margin: 0rem !important;
+}
+
+.margin-top {
+  margin-right: 0rem !important;
+  margin-bottom: 0rem !important;
+  margin-left: 0rem !important;
+}
+
+.padding-top {
+  padding-right: 0rem !important;
+  padding-bottom: 0rem !important;
+  padding-left: 0rem !important;
+}
+  
+.margin-right {
+  margin-top: 0rem !important;
+  margin-bottom: 0rem !important;
+  margin-left: 0rem !important;
+}
+
+.padding-right {
+  padding-top: 0rem !important;
+  padding-bottom: 0rem !important;
+  padding-left: 0rem !important;
+}
+
+.margin-bottom {
+  margin-top: 0rem !important;
+  margin-right: 0rem !important;
+  margin-left: 0rem !important;
+}
+
+.padding-bottom {
+  padding-top: 0rem !important;
+  padding-right: 0rem !important;
+  padding-left: 0rem !important;
+}
+
+.margin-left {
+  margin-top: 0rem !important;
+  margin-right: 0rem !important;
+  margin-bottom: 0rem !important;
+}
+  
+.padding-left {
+  padding-top: 0rem !important;
+  padding-right: 0rem !important;
+  padding-bottom: 0rem !important;
+}
+  
+.margin-horizontal {
+  margin-top: 0rem !important;
+  margin-bottom: 0rem !important;
+}
+
+.padding-horizontal {
+  padding-top: 0rem !important;
+  padding-bottom: 0rem !important;
+}
+
+.margin-vertical {
+  margin-right: 0rem !important;
+  margin-left: 0rem !important;
+}
+  
+.padding-vertical {
+  padding-right: 0rem !important;
+  padding-left: 0rem !important;
+}
+
+</style></div><header class="header_main"></header><main class="main-wrapper"><section class="section_hero"><div class="w-layout-blockcontainer global-vertical-spacing w-container"><img src="images/percpetions.png" loading="lazy" sizes="100vw" srcset="images/percpetions-p-500.png 500w, images/percpetions-p-800.png 800w, images/percpetions-p-1080.png 1080w, images/percpetions-p-1600.png 1600w, images/percpetions.png 1900w" alt="Perceptions Rock Radio banner with hand giving devils horn with perceptions logo in purple"/></div><div class="padding-global"><div class="container-large"><div class="hero_component"><div class="hero_img-wrap aspect-ratio-widescreen"><img src="images/25.png" loading="lazy" sizes="(max-width: 2560px) 100vw, 2560px" srcset="images/25-p-500.png 500w, images/25-p-800.png 800w, images/25-p-1080.png 1080w, images/25-p-1600.png 1600w, images/25-p-2000.png 2000w, images/25.png 2560w" alt="perceptions rock radio logo hand making   metal                               you rock gesture " class="hero_img"/></div><h1 class="heading">perceptions<br/>rock RaDIO</h1></div></div><h1 class="heading-3">playing the best Underground/Unsigned Industrial <br/>Metal &amp; Hardcore</h1></div></section><section class="section_text"><div class="padding-global padding-section-large"><div class="container-large"><div class="text_component"><div class="text_content"></div><p class="heading-style-h3">Perceptions Rock Radio, founded by Jay shadows in 2023, is dedicated to showcasing the raw power and message of industrial rock, metal, shock rock, gothic rock, punk, and grunge. Our mission is to support the underground and local hardcore music scene by playing the best underground and unsigned rock artists. With a focus on industrial and gothic rock genres.</p></div></div></div></section><section class="section_beauty"><div class="padding-global"><div class="container-large"><div class="beauty_component w-clearfix"><h1 class="heading-2">INDUSTRIAL/ rock<br/>/punk /hardcore</h1><img src="images/36.png" loading="lazy" width="Auto" height="1000" alt="A green monster with headphones with purple text that says perceptions rock radio " srcset="images/36-p-500.png 500w, images/36-p-800.png 800w, images/36-p-1080.png 1080w, images/36.png 1563w" sizes="(max-width: 1919px) 100vw, 1000px" class="beuty_img"/><a href="https://listen.zeno.fm/player/perceptions-rock-radio-player" target="_blank" class="button-3 w-button">LISTEN WITH APP</a></div></div></div></section><section class="section_text"><div class="padding-global padding-section-large"><div class="container-large"><div class="text_component"><div class="text_content-left"></div></div></div><a href="/submit-music" target="_blank" class="button-2 w-button">Submit Music</a><p class="heading-style-h3"> Get your music on our radio broadcast send songs and info to contact@perceptionsrockradio.com<br/>We also offer promotion packages for your music.</p></div></section><section class="section_image"><div class="padding-global"><div class="container-large"><div class="image_component"><div class="image_img-wrap aspect-ratio-widescreen"><img src="images/4.png" loading="lazy" sizes="(max-width: 2560px) 100vw, 2560px" srcset="images/4-p-500.png 500w, images/4-p-800.png 800w, images/4-p-1080.png 1080w, images/4-p-1600.png 1600w, images/4-p-2000.png 2000w, images/4.png 2560w" alt="black duct tape making a X that has purple letters that  reads perceptions rock radio" class="image_img"/></div></div></div></div></section></main><footer class="footer_main"><div class="padding-global padding-section-medium"><div class="container-large"><div class="footer_grid"><div class="footer_item"><p class="footer_logo">radio Station</p><p class="paragraph">Signup to our mailing list</p></div><nav id="w-node-a3257d8e-bcb4-ad59-be58-82644e117206-841c195a" class="footer_nav"><a href="/" target="_blank" aria-current="page" class="footer_nav-link w-inline-block w--current"><p class="paragraph-2">Home</p></a><a href="https://listen.zeno.fm/player/perceptions-rock-radio-player" target="_blank" class="footer_nav-link w-inline-block"><p class="paragraph-3">listen</p></a><a href="mailto:contact@perceptionsrockradio.com" class="footer_nav-link w-inline-block"><p class="paragraph-4">Contact</p></a></nav></div></div><div class="form-block w-form"><form id="email-form" name="email-form" data-name="Email Form" action="https://app.audienceful.com/forms/KigRnkzJJECJdtvb6TnxUa" method="post" data-wf-page-id="68123c25897836af841c195a" data-wf-element-id="c6d1cac2-a38a-8d64-e2f4-0ba7c6df782b" data-turnstile-sitekey="0x4AAAAAAAQTptj2So4dx43e"><label for="name">Name</label><input class="w-input" maxlength="256" name="name" data-name="Name" placeholder="" type="text" id="name" required=""/><label for="email">Email Address</label><input class="w-input" maxlength="256" name="email" data-name="Email" placeholder="" type="email" id="email" required=""/><input type="submit" data-wait="Please wait..." class="w-button" value="Submit"/></form><div class="w-form-done"><div>Thank you! Your submission has been received!</div></div><div class="w-form-fail"><div>Oops! Something went wrong while submitting the form.</div></div></div></div></footer><div class="mouse-trail-container"><canvas class="mouse-trail"></canvas></div><div class="f-footer-small"><div class="f-container-large"><div class="f-footer-basic"><a href="#" class="f-footer-logo-mark w-inline-block"><img src="images/favicon.png" loading="lazy" alt="Perceptions rock radio logo with x in duct tape behind words in logo" class="f-footer-logo-xs"/></a><div class="f-footer-line"></div><p class="f-footer-detail">Copyright ©2025 Perceptions Rock Radio</p></div></div></div></div><script src="js/jquery.js?site=68123c24897836af841c156e" type="text/javascript"  ></script><script src="js/webflow.schunk.47d6c6fda17ce6cd.js" type="text/javascript"  ></script><script src="js/webflow.schunk.822d545db3bccac7.js" type="text/javascript"  ></script><script src="js/webflow-script.js" type="text/javascript"  ></script><script src="js/webflowembed68123c24897836af841c156e2672-3.0.0.js" type="text/javascript"></script></body></html>
